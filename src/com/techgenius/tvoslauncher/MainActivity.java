@@ -270,6 +270,41 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        android.widget.ImageButton assistantButton = new android.widget.ImageButton(this);
+assistantButton.setImageResource(R.drawable.ic_mic);
+assistantButton.setContentDescription("Google Asistan");
+assistantButton.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+assistantButton.setFocusable(true);
+assistantButton.setClickable(true);
+
+assistantButton.setOnClickListener(new android.view.View.OnClickListener() {
+    @Override
+    public void onClick(android.view.View v) {
+        android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VOICE_COMMAND);
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(intent);
+        } catch (android.content.ActivityNotFoundException e) {
+            android.content.Intent fallbackIntent = new android.content.Intent(android.content.Intent.ACTION_SEARCH);
+            fallbackIntent.setPackage("com.google.android.googlequicksearchbox");
+            fallbackIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            try {
+                startActivity(fallbackIntent);
+            } catch (android.content.ActivityNotFoundException ignored) {
+                android.widget.Toast.makeText(getApplicationContext(), "Google Asistan bulunamadı", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+});
+
+addContentView(
+    assistantButton,
+    new android.widget.FrameLayout.LayoutParams(
+        android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+        android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+    )
+);
+
         MainActivity prev = activeInstance;
         if (prev != null && prev != this && !prev.isFinishing()) {
             prev.finish();
